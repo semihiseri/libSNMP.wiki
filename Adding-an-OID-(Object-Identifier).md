@@ -13,6 +13,7 @@ To keep the code simple, libSNMP does not use human readable OID format (as show
 Here are some examples on which you can study. H stands for human-readable and R stands for raw.
 
     H: 1.3 |.6  |.1  |.2  |.1  |.1  |.3  |.0
+       ----|----|----|----|----|----|----|----
     R: 0x2b|0x06|0x01|0x02|0x01|0x01|0x03|0x00
 
     H: 1.3.6.1.6.3.15.1.1.1.0
