@@ -20,9 +20,19 @@ H: |1.3 |.6  |.1  |.6  |.3  |.15 |.1  |.1  |.1  |.0
 ---|----|----|----|----|----|----|----|----|----|----
 R: |0x2b|0x06|0x01|0x06|0x03|0x0f|0x01|0x01|0x01|0x00
 
-H: |1.3 |.6  |.1  |.4  |.1  |.kedikedi |.38 |.3  |.1
----|----|----|----|----|----|----------|----|----|----
-R: |0x2b|0x06|0x01|0x04|0x01|0x81, 0xb9|0x26|0x03|0x01
+H: |1.3 |.6  |.1  |.4  |.1  |.23718          |.3  |.1
+---|----|----|----|----|----|----------------|----|----
+R: |0x2b|0x06|0x01|0x04|0x01|0x81, 0xb9, 0x26|0x03|0x01
 
 ### First Step: Convert 1.3. part
-Probably all OIDs used with SNMP starts with 1.3. In ancient times people have, apparently, decided that reducing 2 bytes into 1 is a clever idea. So, they replaced it with 0x2b in hexadecimal. This is a simple step, just see the above examples.
+Probably all OIDs used with SNMP starts with 1.3. In ancient times people have, apparently, decided that reducing 2 bytes into 1 is a clever idea. So, they replaced it with 0x2b in hexadecimal. This is a simple step, just look at the above examples to see how it works.
+
+### Second Step: numbers smaller than 127
+This is also a simple step. Just keep the numbers same (and maybe convert it to hexadecimal, if you want to) before these numbers are kept as they are. Again, see the examples above to understand how it works.
+
+### Third Step: bigger numbers (i.e. numbers bigger than 127)
+This step might be somewhat complicated but it's not difficult at all. Bigger numbers are divided into small (i.e. 7-bit) pieces and the most significant bit (8th bit) is used to tell if there is a following piece. Let's start with examples of 130 and 16400, both of which are in decimals.
+
+    130 = 128 + 2 = 1*128 + 2
+    Now we have 0x01 and 0x02 following each other. But there is no information to distinguish it from 1.2. 8th bit is used to give this distinction.
+    Raw format: 0x81, 0x02
