@@ -12,21 +12,17 @@ To keep the code simple, libSNMP does not use human readable OID format (as show
 
 Here are some examples on which you can study. H stands for human-readable and R stands for raw.
 
-dog | bird | cat
-----|------|----
-foo | foo  | foo
-bar | bar  | bar
-baz | baz  | baz
-
 H: |1.3 |.6  |.1  |.2  |.1  |.1  |.3  |.0
 ---|----|----|----|----|----|----|----|----
 R: |0x2b|0x06|0x01|0x02|0x01|0x01|0x03|0x00
 
-    H: 1.3.6.1.6.3.15.1.1.1.0
-    R:
+H: |1.3 |.6  |.1  |.6  |.3  |.15 |.1  |.1  |.1  |.0
+---|----|----|----|----|----|----|----|----|----|----
+R: |0x2b|0x06|0x01|0x06|0x03|0x0f|0x01|0x01|0x01|0x00
 
-    H: 1.3.6.1.4.1.
-    R: 0x2b, 0x06, 0x01, 0x04, 0x01, 0x81, 0xb9, 0x26, 0x03, 0x01
+H: |1.3 |.6  |.1  |.4  |.1  |.kedikedi |.38 |.3  |.1
+---|----|----|----|----|----|----------|----|----|----
+R: |0x2b|0x06|0x01|0x04|0x01|0x81, 0xb9|0x26|0x03|0x01
 
 ### First Step: Convert 1.3. part
 Probably all OIDs used with SNMP starts with 1.3. In ancient times people have, apparently, decided that reducing 2 bytes into 1 is a clever idea. So, they replaced it with 0x2b in hexadecimal. This is a simple step, just see the above examples.
