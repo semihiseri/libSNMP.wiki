@@ -33,6 +33,6 @@ This is also a simple step. Just keep the numbers same (and maybe convert it to 
 ### Third Step: bigger numbers (i.e. numbers bigger than 127)
 This step might be somewhat complicated but it's not difficult at all. Bigger numbers are divided into small (i.e. 7-bit) pieces and the most significant bit (8th bit) is used to tell if there is a following piece. Let's start with examples of 130 and 16400, both of which are in decimals.
 
-    130 = 128 + 2 = 1*128 + 2
-    Now we have 0x01 and 0x02 following each other. But there is no information to distinguish it from 1.2. 8th bit is used to give this distinction.
-    Raw format: 0x81, 0x02
+> 130 = 128 + 2 = 1*128 + 2
+> Now we have 0x01 and 0x02 followin``g each other. But there is no information to distinguish it from 1.2. 8th bit is used to give this distinction.
+> Raw format: 0x81, 0x02
