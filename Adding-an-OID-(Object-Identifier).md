@@ -11,11 +11,11 @@ Some OIDs are already added when you first create a snmpAgent object. These OIDs
 To keep the code simple, libSNMP does not use human readable OID format (as shown above). In order to add a new OID, you should convert it into its raw format. This is a fairly simple process.
 
 Here are some examples on which you can study. H stands for human-readable and R stands for raw.
-H: 1.3.6.1.2.1.1.3.0
-R: 0x2b
+`H: 1.3.6.1.2.1.1.3.0
+R: 0x2b`
 
-H: 1.3.6.1.6.3.15.1.1.1.0
-R:
+`H: 1.3.6.1.6.3.15.1.1.1.0
+R:`
 
 H: 
 R: 0x2b, 0x06, 0x01, 0x04, 0x01, 0x81, 0xb9, 0x26, 0x03, 0x01
