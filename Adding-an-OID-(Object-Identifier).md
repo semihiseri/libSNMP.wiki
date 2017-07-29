@@ -31,10 +31,18 @@ Probably all OIDs used with SNMP starts with 1.3. In ancient times people have, 
 This is also a simple step. Just keep the numbers same (and maybe convert it to hexadecimal, if you want to) before these numbers are kept as they are. Again, see the examples above to understand how it works.
 
 ### Third Step: bigger numbers (i.e. numbers bigger than 127)
-This step might be somewhat complicated but it's not difficult at all. Bigger numbers are divided into small (i.e. 7-bit) pieces and the most significant bit (8th bit) is used to tell if there is a following piece. Let's start with examples of 130 and 16400, both of which are in decimals.
+This step might be somewhat complicated but it's not difficult at all. Bigger numbers are divided into small (i.e. 7-bit) pieces and the most significant bit (8th bit) is used to tell if there is a following piece. Let's start with examples of 130 and 16700, both of which are in decimals.
 
-    130 = 128 + 2 = 1*128 + 2
+    130 = 128 + 2 = **1***128 + **2**
 
-Now we have 0x01 and 0x02 following each other. But there is no information to distinguish it from 1.2. 8th bit is used to give this distinction. For this, we add 128 (0x80) to all numbers except the last
+Now we have _0x01, 0x02_ following each other. But there is no information here to distinguish it from _1.2_. Here, 8th bit is used to give this distinction. For this, we add 128 (0x80) to all numbers except the last one.
 
     Raw format: 0x81, 0x02
+
+Same goes for the 16700:
+
+    16700 = 16384 + 256 + 60 = 1*128*128 + 2*128 + 60
+
+Now we have 0x01, 0x02, 0x3C. We add 0x80 to all except the last one and get:
+
+    0x81, 0x82, 0x3C
