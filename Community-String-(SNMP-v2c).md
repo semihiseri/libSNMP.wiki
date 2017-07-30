@@ -5,3 +5,5 @@ To edit the community string of your snmpAgent object, just use the strcpy() fun
     strcpy(kedi.communityString, "kedikedi");
 
 This line of code sets the community string for kedi object to "kedikedi"
+
+If you want to use a long (longer than 19 characters) community string, you can set the maximum length in settings.h file. Do not forget the terminating character!
