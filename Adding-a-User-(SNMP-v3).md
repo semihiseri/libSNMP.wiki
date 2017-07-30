@@ -17,3 +17,5 @@ and priv_type can be one of the following
 and for the passwords, you can use some strings. If you have selected NOAUTH or NOPRIV and therefore you have no passwords, you can just put a NULL instead of a password.
 
 Please note that you have to define an authentication algorithm and some password if you have selected any privacy algorithms. It is not allowed to have no authentication when privacy is enabled.
+
+P.S. Maximum number of users can be set in settings.h file.
