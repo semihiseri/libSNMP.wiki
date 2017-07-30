@@ -67,5 +67,6 @@ FLOAT is the type of content. Supported types are the following:
 * TICK : this is also pretty much the same as INTEGER
 * FLOAT : this is a partially implemented feature. Instead of sending floating point numbers as they are, it simply multiplies them by 100 and sends an integer. I choose the short path because it was easier to implement.
 
-
 That's all!
+
+P.S. Maximum number of OIDs can be set in settings.h file. Keep in mind that the default 7 OIDs also take some space.
